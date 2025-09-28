@@ -1,0 +1,20 @@
+// src/app/layout/footer/footer.component.scss
+
+@use '@angular/material' as mat;
+
+$footer-palette: mat.$violet-palette;
+
+$footer-height: 40px;
+
+.app-footer {
+  // ... (unchanged SCSS rules)
+  
+  // background-color: mat.get-color-from-palette($footer-palette, 700);
+  // color: mat.get-color-from-palette($footer-palette, 'contrast', 700);
+  height: $footer-height;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  // ... (rest of the styles)
+}

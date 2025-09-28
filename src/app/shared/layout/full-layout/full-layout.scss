@@ -1,0 +1,49 @@
+// Variables for fixed heights (must match component SCSS/CSS)
+$header-height-desktop: 64px;
+$header-height-mobile: 56px;
+$footer-height: 40px;
+
+.app-layout-wrapper {
+  // Ensure the wrapper takes up the entire viewport
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header-fixed {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  height: $header-height-desktop;
+}
+
+.main-sidenav-container {
+  // Account for header and footer fixed heights
+  margin-top: $header-height-desktop;
+  margin-bottom: $footer-height;
+  height: calc(100vh - #{$header-height-desktop} - #{$footer-height});
+  
+  // A light background for the main canvas
+  background-color: #fafafa;
+}
+
+.sidenav-menu {
+  width: 250px;
+}
+
+.main-content {
+  padding: 20px;
+  overflow: auto; // Allow main content to scroll
+}
+
+// Mobile/Tablet responsiveness
+@media (max-width: 599px) {
+  .header-fixed {
+    height: $header-height-mobile;
+  }
+  .main-sidenav-container {
+    margin-top: $header-height-mobile;
+    height: calc(100vh - #{$header-height-mobile} - #{$footer-height});
+  }
+}

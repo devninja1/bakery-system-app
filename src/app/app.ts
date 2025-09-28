@@ -1,9 +1,9 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { FullLayout } from './shared/layout/full-layout/full-layout';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [ FullLayout],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

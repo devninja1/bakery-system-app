@@ -1,0 +1,27 @@
+<div class="app-layout-wrapper">
+  
+  <app-header 
+    [isSmallScreen]="isSmallScreen"
+    class="header-fixed"></app-header>
+
+  <mat-sidenav-container class="main-sidenav-container">
+    <mat-sidenav 
+      #sidenav 
+      [mode]="sidenavMode" 
+      [opened]="sidenavOpened"
+      (openedChange)="isSmallScreen ? null : sidenav.open()" 
+      (closedStart)="!isSmallScreen ? sidenav.open() : null" 
+      class="sidenav-menu"
+      [disableClose]="!isSmallScreen">
+      <app-sidenav></app-sidenav>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content"> 
+      <router-outlet></router-outlet> 
+    </mat-sidenav-content>
+
+  </mat-sidenav-container>
+
+  <app-footer></app-footer>
+
+</div>
